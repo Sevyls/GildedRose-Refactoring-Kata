@@ -15,7 +15,7 @@ public class GildedRose {
         this.items = items;
     }
 
-    private LowSellInService lowSellInService = new LowSellInService();
+    private final LowSellInService lowSellInService = new LowSellInService();
     public void updateQuality() {
         for (Item item : items) {
             item.updateItemQuality();
