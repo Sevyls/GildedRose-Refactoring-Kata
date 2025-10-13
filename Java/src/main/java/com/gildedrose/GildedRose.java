@@ -56,7 +56,7 @@ class GildedRose {
     }
 
     private static void incrementQualityAndHandleSpecialItems(Item item) {
-        if (!item.isBelowQualityThreshold()) {
+        if (item.isAboveQualityThreshold()) {
             return;
         }
 
@@ -88,7 +88,7 @@ class GildedRose {
     }
 
     private static void incrementQualityBelowThreshold(Item item) {
-        if (!item.isBelowQualityThreshold()) {
+        if (item.isAboveQualityThreshold()) {
             return;
         }
 

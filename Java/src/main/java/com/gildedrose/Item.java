@@ -5,7 +5,7 @@ public class Item {
     private static final int SELLIN_UPPER_LIMIT = 11;
     private static final int SELLIN_LOWER_LIMIT = 6;
 
-    private String name;
+    private final String name;
 
     private int sellIn;
 
@@ -37,8 +37,8 @@ public class Item {
         this.quality = quality;
     }
 
-    public boolean isBelowQualityThreshold() {
-        return this.quality < QUALITY_THRESHOLD;
+    public boolean isAboveQualityThreshold() {
+        return this.quality >= QUALITY_THRESHOLD;
     }
 
     public boolean isBelowHighSellIn() {
