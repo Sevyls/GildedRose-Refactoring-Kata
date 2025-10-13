@@ -15,6 +15,7 @@ public class GildedRose {
         this.items = items;
     }
 
+    private LowSellInService lowSellInService = new LowSellInService();
     public void updateQuality() {
         for (Item item : items) {
             item.updateItemQuality();
@@ -24,7 +25,7 @@ public class GildedRose {
             if (item.getSellIn() >= 0) {
                 continue;
             }
-            item.handleLowSellIn();
+            lowSellInService.handleLowSellIn(item);
         }
     }
 

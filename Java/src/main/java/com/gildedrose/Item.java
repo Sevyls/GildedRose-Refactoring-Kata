@@ -23,24 +23,6 @@ public class Item {
         this.quality = quality;
     }
 
-    void handleLowSellIn() {
-        if (GildedRose.AGED_BRIE.equals(this.getName())) {
-            this.incrementQualityBelowThreshold();
-            return;
-        }
-
-        this.decreaseQualityForLowSellIn();
-    }
-
-    private void decreaseQualityForLowSellIn() {
-        if (GildedRose.BACKSTAGE_PASSES_TO_A_TAFKAL_80_ETC_CONCERT.equals(this.getName())) {
-            this.setQuality(0);
-            return;
-        }
-
-        strategy.update(this);
-    }
-
     void reduceSellInExceptSulfurasHandOfRagnaros() {
         if (GildedRose.SULFURAS_HAND_OF_RAGNAROS.equals(this.getName())) {
             return;
