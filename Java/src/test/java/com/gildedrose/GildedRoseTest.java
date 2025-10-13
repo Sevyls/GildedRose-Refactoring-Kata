@@ -13,7 +13,7 @@ class GildedRoseTest {
         Item[] items = new Item[] { new Item(FOO, 0, 0) };
         GildedRose app = new GildedRose(items);
         app.updateQuality();
-        assertEquals(FOO, app.items[0].getName());
+        assertEquals(FOO, app.getItems()[0].getName());
     }
 
 }

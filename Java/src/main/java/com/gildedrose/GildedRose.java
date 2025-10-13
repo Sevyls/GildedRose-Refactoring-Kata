@@ -5,7 +5,11 @@ class GildedRose {
     public static final String BACKSTAGE_PASSES_TO_A_TAFKAL_80_ETC_CONCERT = "Backstage passes to a TAFKAL80ETC concert";
     public static final String AGED_BRIE = "Aged Brie";
 
-    Item[] items;
+    private final Item[] items;
+
+    public Item[] getItems() {
+        return items;
+    }
 
     public GildedRose(Item[] items) {
         this.items = items;
@@ -13,54 +17,90 @@ class GildedRose {
 
     public void updateQuality() {
         for (Item item : items) {
-            if (!item.getName().equals(AGED_BRIE)
-                && !item.getName().equals(BACKSTAGE_PASSES_TO_A_TAFKAL_80_ETC_CONCERT)) {
-                if (item.getQuality() > 0) {
-                    if (!item.getName().equals(SULFURAS_HAND_OF_RAGNAROS)) {
-                        item.setQuality(item.getQuality() - 1);
-                    }
-                }
-            } else {
-                if (item.getQuality() < 50) {
-                    item.setQuality(item.getQuality() + 1);
+            updateItemQuality(item);
 
-                    if (item.getName().equals(BACKSTAGE_PASSES_TO_A_TAFKAL_80_ETC_CONCERT)) {
-                        if (item.getSellIn() < 11) {
-                            if (item.getQuality() < 50) {
-                                item.setQuality(item.getQuality() + 1);
-                            }
-                        }
+            reduceSellInExceptSulfurasHandOfRagnaros(item);
 
-                        if (item.getSellIn() < 6) {
-                            if (item.getQuality() < 50) {
-                                item.setQuality(item.getQuality() + 1);
-                            }
-                        }
-                    }
-                }
+            if (item.getSellIn() >= 0) {
+                continue;
             }
-
-            if (!item.getName().equals(SULFURAS_HAND_OF_RAGNAROS)) {
-                item.setSellIn(item.getSellIn() - 1);
-            }
-
-            if (item.getSellIn() < 0) {
-                if (!item.getName().equals(AGED_BRIE)) {
-                    if (!item.getName().equals(BACKSTAGE_PASSES_TO_A_TAFKAL_80_ETC_CONCERT)) {
-                        if (item.getQuality() > 0) {
-                            if (!item.getName().equals(SULFURAS_HAND_OF_RAGNAROS)) {
-                                item.setQuality(item.getQuality() - 1);
-                            }
-                        }
-                    } else {
-                        item.setQuality(0);
-                    }
-                } else {
-                    if (item.getQuality() < 50) {
-                        item.setQuality(item.getQuality() + 1);
-                    }
-                }
-            }
+            handleLowSellIn(item);
         }
+    }
+
+    private static void reduceSellInExceptSulfurasHandOfRagnaros(Item item) {
+        if (SULFURAS_HAND_OF_RAGNAROS.equals(item.getName())) {
+            return;
+        }
+
+        item.setSellIn(item.getSellIn() - 1);
+    }
+
+    private static void updateItemQuality(Item item) {
+        if (AGED_BRIE.equals(item.getName())
+            || BACKSTAGE_PASSES_TO_A_TAFKAL_80_ETC_CONCERT.equals(item.getName())) {
+            incrementQualityAndHandleSpecialItems(item);
+            return;
+        }
+
+        decreaseQuality(item);
+    }
+
+    private static void decreaseQuality(Item item) {
+        if (item.getQuality() <= 0
+            || SULFURAS_HAND_OF_RAGNAROS.equals(item.getName())) {
+            return;
+        }
+
+        item.setQuality(item.getQuality() - 1);
+    }
+
+    private static void incrementQualityAndHandleSpecialItems(Item item) {
+        if (!item.isBelowQualityThreshold()) {
+            return;
+        }
+
+        item.setQuality(item.getQuality() + 1);
+        incrementQualityForBackstagePassesBySellIn(item);
+    }
+
+    private static void incrementQualityForBackstagePassesBySellIn(Item item) {
+        if (!BACKSTAGE_PASSES_TO_A_TAFKAL_80_ETC_CONCERT.equals(item.getName())) {
+            return;
+        }
+
+        if (item.isBelowHighSellIn()) {
+            incrementQualityBelowThreshold(item);
+        }
+
+        if (item.isBelowLowSellIn()) {
+            incrementQualityBelowThreshold(item);
+        }
+    }
+
+    private static void handleLowSellIn(Item item) {
+        if (AGED_BRIE.equals(item.getName())) {
+            incrementQualityBelowThreshold(item);
+            return;
+        }
+
+        decreaseQualityForLowSellIn(item);
+    }
+
+    private static void incrementQualityBelowThreshold(Item item) {
+        if (!item.isBelowQualityThreshold()) {
+            return;
+        }
+
+        item.setQuality(item.getQuality() + 1);
+    }
+
+    private static void decreaseQualityForLowSellIn(Item item) {
+        if (BACKSTAGE_PASSES_TO_A_TAFKAL_80_ETC_CONCERT.equals(item.getName())) {
+            item.setQuality(0);
+            return;
+        }
+
+        decreaseQuality(item);
     }
 }
