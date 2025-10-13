@@ -5,7 +5,7 @@ import com.gildedrose.Item;
 
 public class StandardItemStrategy implements QualityUpdateStrategy {
 
-    public static void decreaseQuality(Item item) {
+    private void decreaseQuality(Item item) {
         if (item.getQuality() <= 0
             || GildedRose.SULFURAS_HAND_OF_RAGNAROS.equals(item.getName())) {
             return;
