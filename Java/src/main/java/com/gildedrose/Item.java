@@ -23,6 +23,10 @@ public class Item {
         this.quality = quality;
     }
 
+    public QualityUpdateStrategy getStrategy() {
+        return strategy;
+    }
+
     void reduceSellInExceptSulfurasHandOfRagnaros() {
         if (GildedRose.SULFURAS_HAND_OF_RAGNAROS.equals(this.getName())) {
             return;

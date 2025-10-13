@@ -19,9 +19,8 @@ public class LowSellInService {
             item.setQuality(0);
             return;
         }
-        QualityUpdateStrategy strategy = StrategyFactory.create(item.getName());
 
-        strategy.update(item);
+        item.getStrategy().update(item);
     }
 
 }
