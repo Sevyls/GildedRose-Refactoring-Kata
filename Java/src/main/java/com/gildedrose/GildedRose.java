@@ -1,6 +1,10 @@
 package com.gildedrose;
 
 class GildedRose {
+    public static final String SULFURAS_HAND_OF_RAGNAROS = "Sulfuras, Hand of Ragnaros";
+    public static final String BACKSTAGE_PASSES_TO_A_TAFKAL_80_ETC_CONCERT = "Backstage passes to a TAFKAL80ETC concert";
+    public static final String AGED_BRIE = "Aged Brie";
+
     Item[] items;
 
     public GildedRose(Item[] items) {
@@ -9,10 +13,10 @@ class GildedRose {
 
     public void updateQuality() {
         for (Item item : items) {
-            if (!item.getName().equals("Aged Brie")
-                && !item.getName().equals("Backstage passes to a TAFKAL80ETC concert")) {
+            if (!item.getName().equals(AGED_BRIE)
+                && !item.getName().equals(BACKSTAGE_PASSES_TO_A_TAFKAL_80_ETC_CONCERT)) {
                 if (item.getQuality() > 0) {
-                    if (!item.getName().equals("Sulfuras, Hand of Ragnaros")) {
+                    if (!item.getName().equals(SULFURAS_HAND_OF_RAGNAROS)) {
                         item.setQuality(item.getQuality() - 1);
                     }
                 }
@@ -20,7 +24,7 @@ class GildedRose {
                 if (item.getQuality() < 50) {
                     item.setQuality(item.getQuality() + 1);
 
-                    if (item.getName().equals("Backstage passes to a TAFKAL80ETC concert")) {
+                    if (item.getName().equals(BACKSTAGE_PASSES_TO_A_TAFKAL_80_ETC_CONCERT)) {
                         if (item.getSellIn() < 11) {
                             if (item.getQuality() < 50) {
                                 item.setQuality(item.getQuality() + 1);
@@ -36,15 +40,15 @@ class GildedRose {
                 }
             }
 
-            if (!item.getName().equals("Sulfuras, Hand of Ragnaros")) {
+            if (!item.getName().equals(SULFURAS_HAND_OF_RAGNAROS)) {
                 item.setSellIn(item.getSellIn() - 1);
             }
 
             if (item.getSellIn() < 0) {
-                if (!item.getName().equals("Aged Brie")) {
-                    if (!item.getName().equals("Backstage passes to a TAFKAL80ETC concert")) {
+                if (!item.getName().equals(AGED_BRIE)) {
+                    if (!item.getName().equals(BACKSTAGE_PASSES_TO_A_TAFKAL_80_ETC_CONCERT)) {
                         if (item.getQuality() > 0) {
-                            if (!item.getName().equals("Sulfuras, Hand of Ragnaros")) {
+                            if (!item.getName().equals(SULFURAS_HAND_OF_RAGNAROS)) {
                                 item.setQuality(item.getQuality() - 1);
                             }
                         }
